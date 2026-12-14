@@ -1,23 +1,29 @@
+[English](README.md) | **[Русский](README.ru.md)**
+
 # COSMIC Per-Window Keyboard Layout Switcher
 
-Лёгкий фоновый демон для среды рабочего стола **COSMIC DE (Pop!_OS 24.04)**, который реализует независимую раскладку клавиатуры для каждого окна (как в Windows или GNOME).
+A lightweight background daemon for **COSMIC Desktop (Pop!_OS 24.04)** that remembers and switches keyboard layouts independently for each application window.
 
-## Как это работает
-1. Перехватывает нажатия `Ctrl + Shift` на уровне устройств ввода (`evdev`).
-2. Отслеживает активное окно через протокол Wayland `zcosmic_toplevel_info_v1` (`pywayland`).
-3. Запоминает выбранный язык (`us` / `ru`) для каждого окна и мгновенно обновляет порядок раскладок в `~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config`, сохраняя работу штатного индикатора на панели COSMIC.
+## How It Works
+1. Captures `Ctrl + Shift` keystrokes at the input device level using `evdev`.
+2. Tracks window focus events via the `zcosmic_toplevel_info_v1` Wayland protocol (`pywayland`).
+3. Stores the active layout (`us` / `ru`) per window ID and updates `~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config` on focus change, keeping the native COSMIC panel indicator in sync.
 
-## Установка (Pop!_OS 24.04)
+## Installation (Pop!_OS 24.04)
+
+Clone the repository using the clone URL from the Code button above, then run the installer:
 
 ```bash
-git clone https://github.com/kortes-2zz/cosmic-per-window-layout.git
 cd cosmic-per-window-layout
 ./install.sh
 ```
 
-После установки **перезагрузите систему**, чтобы применились права группы `input`.
+After installation, **reboot your system** (or log out and log back in) so that the `input` group permissions take effect.
 
-## Управление службой
-* Проверить статус: `systemctl --user status cosmic-per-window-layout.service`
-* Остановить: `systemctl --user stop cosmic-per-window-layout.service`
-* Отключить автозапуск: `systemctl --user disable cosmic-per-window-layout.service`
+## Service Management
+* Check status: `systemctl --user status cosmic-per-window-layout.service`
+* Stop service: `systemctl --user stop cosmic-per-window-layout.service`
+* Disable autostart: `systemctl --user disable cosmic-per-window-layout.service`
+
+## License
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
