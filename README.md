@@ -10,7 +10,7 @@
 ## Установка (Pop!_OS 24.04)
 
 ```bash
-git clone <URL-вашего-репозитория>
+git clone https://github.com/kortes-2zz/cosmic-per-window-layout.git
 cd cosmic-per-window-layout
 ./install.sh
 ```
